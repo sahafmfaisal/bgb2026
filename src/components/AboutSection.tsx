@@ -1,85 +1,55 @@
 import React from 'react';
-import { Target, Lightbulb, Compass, Heart } from 'lucide-react';
 import { EVENT_DETAILS } from '../data/eventData';
 
 export const AboutSection: React.FC = () => {
   return (
-    <section id="about" className="py-20 md:py-28 relative bg-[#090716] border-t border-b border-slate-800/50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          
-          {/* Left Column: Heading & Narrative */}
-          <div className="lg:col-span-7 space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/10 border border-purple-500/20 text-purple-300 text-xs font-semibold tracking-wide uppercase">
-              <Compass className="w-3.5 h-3.5" />
-              About The Flagship Event
-            </div>
+    <section id="about" className="py-20 md:py-28 bg-slate-100/70 dark:bg-[#090716] border-t border-b border-slate-200 dark:border-white/[0.05] transition-colors duration-300">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
 
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-heading font-extrabold text-white tracking-tight leading-tight">
-              Shattering Limitations, <br />
-              <span className="text-gradient-primary">Empowering Future Leaders</span>
+          {/* Left Column: Comprehensive Narrative */}
+          <div className="lg:col-span-7">
+            <p className="text-[11px] font-bold tracking-[0.2em] uppercase text-rose-600 dark:text-rose-400 mb-4">
+              About The Flagship Event
+            </p>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-extrabold text-slate-900 dark:text-white tracking-tight leading-[1.12] mb-6">
+              Shattering limits,<br />
+              <span className="text-slate-500 dark:text-slate-400 font-semibold">empowering tomorrow's leaders.</span>
             </h2>
 
-            <p className="text-slate-300 text-base sm:text-lg leading-relaxed">
-              <strong className="text-white">{EVENT_DETAILS.name}</strong> is the signature annual flagship initiative organized by the <strong className="text-rose-400">IEEE WIE AG Malabar Subsection</strong> and proudly hosted by <strong className="text-purple-400">IEEE SB GEC Palakkad</strong>.
-            </p>
+            <div className="space-y-4 text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
+              <p>
+                <strong className="text-slate-900 dark:text-white font-semibold">{EVENT_DETAILS.name}</strong> is the premier annual flagship symposium organized by the <strong className="text-rose-600 dark:text-rose-400 font-semibold">IEEE WIE AG Malabar Subsection</strong> and proudly hosted by <strong className="text-violet-600 dark:text-violet-400 font-semibold">IEEE SB GEC Palakkad</strong> on <strong>{EVENT_DETAILS.date}</strong> at Government Engineering College Palakkad.
+              </p>
 
-            <p className="text-slate-400 text-sm sm:text-base leading-relaxed">
-              Designed as a transformational one-day symposium, BGB brings together passionate engineering students, tech enthusiasts, and seasoned industry leaders. Our mission is to inspire, empower, and encourage participants to break through glass ceilings and conventional barriers across technology, academia, and entrepreneurship.
-            </p>
+              <p>
+                The focus of BGB is to inspire, empower, and lead budding students and professionals in the area of engineering and technology. The Inspiring women who have carved their own paths across diverse fields will join us to share their journeys, insights, and experiences, encouraging participants to explore possibilities beyond conventional boundaries.Eminent female personalities from engineering, academia, and industry will be joining us and delivering sessions on various topics, including professional leadership, personal branding, entrepreneurship, and mental health etc.
+              </p>
 
-            <div className="pt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="p-4 rounded-xl glass-card border border-rose-500/15 flex items-start gap-3">
-                <div className="p-2.5 rounded-lg bg-rose-500/10 text-rose-400 shrink-0">
-                  <Target className="w-5 h-5" />
-                </div>
-                <div>
-                  <h3 className="text-white font-semibold text-sm mb-1">Empowering Vision</h3>
-                  <p className="text-slate-400 text-xs leading-normal">
-                    Fostering confidence, career guidance, and technical ambition among women and young engineers.
-                  </p>
-                </div>
-              </div>
-
-              <div className="p-4 rounded-xl glass-card border border-purple-500/15 flex items-start gap-3">
-                <div className="p-2.5 rounded-lg bg-purple-500/10 text-purple-400 shrink-0">
-                  <Lightbulb className="w-5 h-5" />
-                </div>
-                <div>
-                  <h3 className="text-white font-semibold text-sm mb-1">Practical Learning</h3>
-                  <p className="text-slate-400 text-xs leading-normal">
-                    Real-world hands-on sessions, innovation challenges, and actionable industry perspectives.
-                  </p>
-                </div>
-              </div>
             </div>
           </div>
 
-          {/* Right Column: Visual Card Stack */}
-          <div className="lg:col-span-5 relative">
-            <div className="relative rounded-3xl overflow-hidden border border-slate-700/60 shadow-2xl group">
+          {/* Right Column: Visual Feature Card */}
+          <div className="lg:col-span-5">
+            <div className="relative rounded-3xl overflow-hidden aspect-[4/3] sm:aspect-[4/3] lg:aspect-[4/5] bg-slate-900 shadow-xl dark:shadow-2xl">
               <img
                 src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=1000"
-                alt="Women leaders in engineering and tech"
-                className="w-full h-[420px] object-cover object-center group-hover:scale-105 transition-transform duration-700 filter brightness-90"
+                alt="Women leaders in engineering"
+                className="w-full h-full object-cover object-center filter brightness-95 dark:brightness-90"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0B091A] via-[#0B091A]/40 to-transparent" />
-              
-              {/* Badge overlay on image */}
-              <div className="absolute bottom-6 left-6 right-6 p-6 rounded-2xl bg-slate-950/80 backdrop-blur-md border border-rose-500/20">
-                <div className="flex items-center gap-3 mb-2">
-                  <div className="w-3 h-3 rounded-full bg-rose-500 animate-ping" />
-                  <span className="text-xs font-bold uppercase tracking-wider text-rose-300">
-                    20 September 2026 • GEC Palakkad
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
+
+              {/* Floating Overlay Badge */}
+              <div className="absolute bottom-5 left-5 right-5 p-4 sm:p-5 rounded-2xl bg-white/90 dark:bg-[#0B091A]/90 backdrop-blur-md border border-slate-200 dark:border-white/[0.1] shadow-lg">
+                <div className="flex items-center gap-2 mb-1.5">
+                  <span className="w-2 h-2 rounded-full bg-rose-500 animate-pulse" />
+                  <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400">
+                    20 September 2026 · GEC Palakkad
                   </span>
                 </div>
-                <p className="text-sm font-semibold text-white">
-                  "Step beyond barriers. Discover your potential and transform ideas into reality."
+                <p className="text-xs sm:text-sm font-semibold text-slate-900 dark:text-white leading-snug">
+                  "Step beyond barriers. Discover your potential and lead the future."
                 </p>
-                <div className="mt-3 flex items-center justify-between text-[11px] text-slate-400 font-medium">
-                  <span>IEEE WIE AG Malabar Subsection</span>
-                  <Heart className="w-3.5 h-3.5 text-rose-400 fill-rose-500/20" />
-                </div>
               </div>
             </div>
           </div>

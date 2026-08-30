@@ -1,5 +1,6 @@
 import React from 'react';
 import confetti from 'canvas-confetti';
+import { ThemeProvider } from './context/ThemeContext';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { AboutSection } from './components/AboutSection';
@@ -11,15 +12,14 @@ import { GallerySection } from './components/GallerySection';
 import { OrganizersSection } from './components/OrganizersSection';
 import { VenueSection } from './components/VenueSection';
 import { FaqSection } from './components/FaqSection';
-import { StickyRegisterCTA } from './components/StickyRegisterCTA';
 import { Footer } from './components/Footer';
 
-export const App: React.FC = () => {
+export const AppContent: React.FC = () => {
   const triggerConfetti = () => {
     try {
       confetti({
-        particleCount: 100,
-        spread: 80,
+        particleCount: 80,
+        spread: 70,
         origin: { y: 0.6 },
         colors: ['#E11D48', '#7C3AED', '#F472B6', '#38BDF8', '#F59E0B']
       });
@@ -29,7 +29,7 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#0B091A] text-slate-100 font-sans selection:bg-rose-500 selection:text-white">
+    <div className="min-h-screen bg-slate-50 dark:bg-[#0B091A] text-slate-900 dark:text-slate-100 font-sans selection:bg-rose-500 selection:text-white transition-colors duration-300">
       {/* Top Fixed Navbar */}
       <Navbar onRegisterClick={triggerConfetti} />
 
@@ -47,12 +47,17 @@ export const App: React.FC = () => {
         <FaqSection />
       </main>
 
-      {/* Floating Sticky Register CTA */}
-      <StickyRegisterCTA onRegisterClick={triggerConfetti} />
-
       {/* Footer */}
       <Footer />
     </div>
+  );
+};
+
+export const App: React.FC = () => {
+  return (
+    <ThemeProvider>
+      <AppContent />
+    </ThemeProvider>
   );
 };
 

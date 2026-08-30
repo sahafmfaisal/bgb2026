@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { Calendar, MapPin, Sparkles, ArrowRight, ShieldCheck, Ticket } from 'lucide-react';
+import { Calendar, MapPin, ArrowRight } from 'lucide-react';
 import { EVENT_DETAILS } from '../data/eventData';
+import { useTheme } from '../context/ThemeContext';
 
 interface HeroSectionProps {
   onRegisterClick?: () => void;
@@ -11,151 +12,232 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onRegisterClick }) => 
     days: 0,
     hours: 0,
     minutes: 0,
-    seconds: 0
+    seconds: 0,
   });
+
+  const { theme } = useTheme();
 
   useEffect(() => {
     const targetDate = new Date(EVENT_DETAILS.isoDate).getTime();
 
-    const calculateTimeLeft = () => {
-      const now = new Date().getTime();
-      const difference = targetDate - now;
+    const calculate = () => {
+      const diff = targetDate - Date.now();
 
-      if (difference > 0) {
+      if (diff > 0) {
         setTimeLeft({
-          days: Math.floor(difference / (1000 * 60 * 60 * 24)),
-          hours: Math.floor((difference / (1000 * 60 * 60)) % 24),
-          minutes: Math.floor((difference / 1000 / 60) % 60),
-          seconds: Math.floor((difference / 1000) % 60)
+          days: Math.floor(diff / 86400000),
+          hours: Math.floor((diff / 3600000) % 24),
+          minutes: Math.floor((diff / 60000) % 60),
+          seconds: Math.floor((diff / 1000) % 60),
         });
-      } else {
-        setTimeLeft({ days: 0, hours: 0, minutes: 0, seconds: 0 });
       }
     };
 
-    calculateTimeLeft();
-    const timer = setInterval(calculateTimeLeft, 1000);
-    return () => clearInterval(timer);
+    calculate();
+
+    const t = setInterval(calculate, 1000);
+
+    return () => clearInterval(t);
   }, []);
 
+  const pad = (n: number) => String(n).padStart(2, '0');
+
+  const logo =
+    theme === 'dark'
+      ? '/organizers-dark.png'
+      : '/organizers-light.png';
+
   return (
-    <section className="relative pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden bg-radial-gradient">
-      {/* Background Decorative Blur Orbs */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-rose-600/15 rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute top-1/3 left-1/4 w-[400px] h-[400px] bg-purple-600/15 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-10 right-1/4 w-[350px] h-[350px] bg-indigo-600/10 rounded-full blur-[100px] pointer-events-none" />
+    <section className="relative min-h-screen flex flex-col justify-center overflow-hidden pt-20 transition-colors duration-300">
 
-      {/* Grid overlay texture */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none" />
+      {/* Ambient background glows */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[450px] bg-gradient-radial from-rose-500/15 via-violet-500/10 to-transparent dark:from-violet-600/20 dark:via-rose-600/10 rounded-full blur-[120px] pointer-events-none" />
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        {/* Flagship Organizers Pill */}
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rose-500/10 border border-rose-500/25 backdrop-blur-md mb-8 animate-fade-in">
-          <Sparkles className="w-4 h-4 text-rose-400 animate-pulse" />
-          <span className="text-xs sm:text-sm font-medium text-rose-200">
-            {EVENT_DETAILS.tagline}
+      {/* Subtle grid pattern */}
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,#00000008_1px,transparent_1px),linear-gradient(to_bottom,#00000008_1px,transparent_1px)] dark:bg-[linear-gradient(to_right,#ffffff04_1px,transparent_1px),linear-gradient(to_bottom,#ffffff04_1px,transparent_1px)] bg-[size:72px_72px] pointer-events-none" />
+
+      <div className="relative max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 py-20 text-center flex flex-col items-center">
+
+        {/* Eyebrow badge */}
+        <div className="flex items-center gap-3 mb-8">
+          <div className="h-px w-10 sm:w-16 bg-gradient-to-r from-transparent to-rose-500/50" />
+
+          <span className="text-[11px] sm:text-xs font-bold tracking-[0.2em] uppercase text-rose-600 dark:text-rose-400">
+            IEEE WIE AG Malabar Subsection
           </span>
-          <span className="hidden sm:inline-block w-1.5 h-1.5 rounded-full bg-rose-400" />
-          <span className="hidden sm:inline-block text-xs text-rose-300/80 font-normal">
-            Host: {EVENT_DETAILS.host}
-          </span>
+
+          <div className="h-px w-10 sm:w-16 bg-gradient-to-l from-transparent to-rose-500/50" />
         </div>
 
-        {/* Main Event Title */}
-        <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-heading font-extrabold tracking-tight text-white mb-6 leading-[1.1]">
-          Beyond Glass <br className="hidden sm:inline" />
-          <span className="text-gradient-primary">Barriers ’26</span>
+        {/* Main headline */}
+        <h1 className="text-[clamp(2.75rem,8vw,7rem)] font-heading font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.0] mb-6">
+          Beyond<br />
+
+          <span
+            className="inline-block"
+            style={{
+              background:
+                'linear-gradient(120deg, #e11d48 0%, #a855f7 50%, #6366f1 100%)',
+              WebkitBackgroundClip: 'text',
+              WebkitTextFillColor: 'transparent',
+            }}
+          >
+            Glass Barriers
+          </span>
         </h1>
 
-        {/* Core Subtitle */}
-        <p className="max-w-3xl mx-auto text-base sm:text-lg md:text-xl text-slate-300 font-normal mb-10 leading-relaxed">
-          Inspiring, empowering, and leading budding engineers & professionals. Join trailblazing women in technology, leadership, mental wellness, and innovation to break conventional limits.
+        {/* Subtitle */}
+        <p className="max-w-xl mx-auto text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed mb-8">
+          A transformational one-day symposium inspiring engineers, students,
+          and future leaders to break limits in tech, innovation, and leadership.
         </p>
 
-        {/* Date & Venue Quick Badges */}
-        <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-6 mb-12">
-          <div className="flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-slate-900/60 border border-slate-800 backdrop-blur-sm">
-            <Calendar className="w-5 h-5 text-rose-400" />
-            <div className="text-left">
-              <div className="text-[10px] uppercase font-semibold text-slate-400 tracking-wider">Date & Time</div>
-              <div className="text-xs sm:text-sm font-semibold text-white">{EVENT_DETAILS.date} • {EVENT_DETAILS.time}</div>
-            </div>
+        {/* Meta details strip */}
+        <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 mb-10 text-xs sm:text-sm font-medium">
+
+          <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.08] text-slate-800 dark:text-slate-200">
+            <Calendar className="w-4 h-4 text-rose-500" />
+            <span>{EVENT_DETAILS.date}</span>
           </div>
 
-          <div className="flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-slate-900/60 border border-slate-800 backdrop-blur-sm">
-            <MapPin className="w-5 h-5 text-purple-400" />
-            <div className="text-left">
-              <div className="text-[10px] uppercase font-semibold text-slate-400 tracking-wider">Venue</div>
-              <div className="text-xs sm:text-sm font-semibold text-white">{EVENT_DETAILS.venue}</div>
-            </div>
+          <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.08] text-slate-800 dark:text-slate-200">
+            <MapPin className="w-4 h-4 text-violet-500" />
+            <span>{EVENT_DETAILS.venue}, Kerala</span>
           </div>
 
-          <div className="flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-slate-900/60 border border-slate-800 backdrop-blur-sm">
-            <ShieldCheck className="w-5 h-5 text-emerald-400" />
-            <div className="text-left">
-              <div className="text-[10px] uppercase font-semibold text-slate-400 tracking-wider">Eligibility</div>
-              <div className="text-xs sm:text-sm font-semibold text-white">{EVENT_DETAILS.eligibility}</div>
-            </div>
+          <div className="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.08] text-slate-600 dark:text-slate-400">
+            {EVENT_DETAILS.time}
           </div>
+
         </div>
 
-        {/* Countdown Timer */}
-        <div className="max-w-2xl mx-auto mb-12 p-6 rounded-2xl glass-card border border-rose-500/20 shadow-xl">
-          <div className="text-xs uppercase tracking-widest text-slate-400 font-semibold mb-4 flex items-center justify-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-rose-500 animate-ping" />
-            Countdown to BGB '26
-          </div>
-          <div className="grid grid-cols-4 gap-3 sm:gap-6 text-center">
-            <div className="p-3 sm:p-4 rounded-xl bg-slate-950/70 border border-slate-800">
-              <span className="block text-2xl sm:text-4xl md:text-5xl font-extrabold font-heading text-rose-400">{timeLeft.days}</span>
-              <span className="text-[10px] sm:text-xs font-medium text-slate-400 uppercase tracking-wider">Days</span>
-            </div>
-            <div className="p-3 sm:p-4 rounded-xl bg-slate-950/70 border border-slate-800">
-              <span className="block text-2xl sm:text-4xl md:text-5xl font-extrabold font-heading text-purple-400">{timeLeft.hours}</span>
-              <span className="text-[10px] sm:text-xs font-medium text-slate-400 uppercase tracking-wider">Hours</span>
-            </div>
-            <div className="p-3 sm:p-4 rounded-xl bg-slate-950/70 border border-slate-800">
-              <span className="block text-2xl sm:text-4xl md:text-5xl font-extrabold font-heading text-indigo-400">{timeLeft.minutes}</span>
-              <span className="text-[10px] sm:text-xs font-medium text-slate-400 uppercase tracking-wider">Mins</span>
-            </div>
-            <div className="p-3 sm:p-4 rounded-xl bg-slate-950/70 border border-slate-800">
-              <span className="block text-2xl sm:text-4xl md:text-5xl font-extrabold font-heading text-rose-300">{timeLeft.seconds}</span>
-              <span className="text-[10px] sm:text-xs font-medium text-slate-400 uppercase tracking-wider">Secs</span>
-            </div>
-          </div>
-        </div>
+        {/* CTA buttons */}
+        <div className="flex flex-col sm:flex-row items-center gap-3 mb-16">
 
-        {/* Hero CTAs */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-5 mb-16">
           <a
             href={EVENT_DETAILS.registrationUrl}
             target="_blank"
             rel="noopener noreferrer"
             onClick={onRegisterClick}
-            className="w-full sm:w-auto px-8 py-4 text-base font-bold text-white bg-gradient-to-r from-rose-600 via-purple-600 to-indigo-600 rounded-2xl shadow-xl shadow-rose-600/35 hover:shadow-2xl hover:shadow-rose-600/50 hover:scale-105 active:scale-95 transition-all duration-300 flex items-center justify-center gap-2 group"
+            className="group flex items-center gap-2 px-7 py-3.5 bg-rose-600 hover:bg-rose-500 text-white font-bold text-sm rounded-xl transition-all duration-200 shadow-xl shadow-rose-600/25 hover:shadow-rose-500/35 hover:-translate-y-0.5"
           >
-            <Ticket className="w-5 h-5 group-hover:rotate-12 transition-transform" />
-            <span>Register Now for BGB '26</span>
-            <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+            <span>Register for BGB 2026</span>
+            <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
           </a>
 
           <a
             href="#agenda"
-            className="w-full sm:w-auto px-8 py-4 text-base font-semibold text-slate-200 bg-slate-900/80 hover:bg-slate-800 border border-slate-700/80 rounded-2xl transition-all duration-300 hover:text-white flex items-center justify-center gap-2"
+            className="flex items-center gap-2 px-7 py-3.5 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white text-sm font-semibold rounded-xl bg-white dark:bg-white/[0.03] border border-slate-200 dark:border-white/[0.1] hover:border-slate-300 dark:hover:border-white/[0.2] transition-all duration-200 shadow-sm dark:shadow-none"
           >
-            View Event Agenda
+            View Agenda
           </a>
+
         </div>
 
-        {/* Stats Strip */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto pt-8 border-t border-slate-800/80">
-          {EVENT_DETAILS.stats.map((stat, idx) => (
-            <div key={idx} className="p-3 text-center">
-              <div className="text-2xl sm:text-3xl font-extrabold font-heading text-white">{stat.value}</div>
-              <div className="text-xs text-slate-400 font-medium">{stat.label}</div>
+        {/* Organizer Logo Marquee */}
+        <div className="relative left-1/2 -translate-x-1/2 w-screen overflow-hidden mt-2 mb-12">
+
+          {/* Left fade */}
+          <div className="absolute left-0 top-0 bottom-0 w-20 sm:w-32 lg:w-40 z-10 pointer-events-none bg-gradient-to-r from-white to-transparent dark:from-[#0B091A]" />
+
+          {/* Right fade */}
+          <div className="absolute right-0 top-0 bottom-0 w-20 sm:w-32 lg:w-40 z-10 pointer-events-none bg-gradient-to-l from-white to-transparent dark:from-[#0B091A]" />
+
+          <div className="flex w-max animate-organizer-marquee translate-x-100 sm:translate-x-350 lg:translate-x-100">
+
+            {/* Set 1 */}
+            <div className="flex items-center shrink-0 px-4 sm:px-6 lg:px-10">
+              <img
+                src={logo}
+                alt="Event organizers"
+                className="h-6 sm:h-7 lg:h-8 w-auto object-contain opacity-65 dark:opacity-75"
+              />
             </div>
-          ))}
+
+            {/* Set 2 */}
+            <div className="flex items-center shrink-0 px-4 sm:px-6 lg:px-10">
+              <img
+                src={logo}
+                alt=""
+                aria-hidden="true"
+                className="h-6 sm:h-7 lg:h-8 w-auto object-contain opacity-65 dark:opacity-75"
+              />
+            </div>
+
+            {/* Set 3 */}
+            <div className="flex items-center shrink-0 px-4 sm:px-6 lg:px-10">
+              <img
+                src={logo}
+                alt=""
+                aria-hidden="true"
+                className="h-6 sm:h-7 lg:h-8 w-auto object-contain opacity-65 dark:opacity-75"
+              />
+            </div>
+
+            {/* Set 4 */}
+            <div className="flex items-center shrink-0 px-4 sm:px-6 lg:px-10">
+              <img
+                src={logo}
+                alt=""
+                aria-hidden="true"
+                className="h-6 sm:h-7 lg:h-8 w-auto object-contain opacity-65 dark:opacity-75"
+              />
+            </div>
+
+            {/* Set 5 */}
+            <div className="flex items-center shrink-0 px-4 sm:px-6 lg:px-10">
+              <img
+                src={logo}
+                alt=""
+                aria-hidden="true"
+                className="h-6 sm:h-7 lg:h-8 w-auto object-contain opacity-65 dark:opacity-75"
+              />
+            </div>
+
+            {/* Set 6 */}
+            <div className="flex items-center shrink-0 px-4 sm:px-6 lg:px-10">
+              <img
+                src={logo}
+                alt=""
+                aria-hidden="true"
+                className="h-6 sm:h-7 lg:h-8 w-auto object-contain opacity-65 dark:opacity-75"
+              />
+            </div>
+
+          </div>
         </div>
+
+        {/* Countdown */}
+        <div className="w-full max-w-lg">
+
+          <p className="text-[11px] uppercase tracking-[0.18em] text-slate-500 dark:text-slate-500 font-semibold mb-4">
+            Countdown to Event
+          </p>
+
+          <div className="grid grid-cols-4 gap-3">
+            {[
+              { value: pad(timeLeft.days), label: 'Days' },
+              { value: pad(timeLeft.hours), label: 'Hours' },
+              { value: pad(timeLeft.minutes), label: 'Mins' },
+              { value: pad(timeLeft.seconds), label: 'Secs' },
+            ].map(({ value, label }) => (
+              <div
+                key={label}
+                className="flex flex-col items-center py-4 sm:py-5 rounded-2xl bg-white dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/[0.07] shadow-sm dark:shadow-none"
+              >
+                <span className="text-2xl sm:text-4xl font-extrabold font-heading text-slate-900 dark:text-white tabular-nums leading-none">
+                  {value}
+                </span>
+
+                <span className="mt-2 text-[10px] font-semibold tracking-widest uppercase text-slate-500 dark:text-slate-500">
+                  {label}
+                </span>
+              </div>
+            ))}
+          </div>
+
+        </div>
+
       </div>
     </section>
   );

@@ -14,8 +14,6 @@ export interface AgendaItem {
   time: string;
   title: string;
   speaker?: string;
-  description: string;
-  category: 'inauguration' | 'talk' | 'wellness' | 'workshop' | 'break' | 'ceremony';
   location?: string;
 }
 
@@ -59,14 +57,13 @@ export const EVENT_DETAILS = {
   venue: "GEC Palakkad",
   venueFull: "Government Engineering College Palakkad, Mannampatta, Sreekrishnapuram, Kerala 678633",
   eligibility: "Open to Everyone (IEEE & Non-IEEE)",
-  registrationUrl: "https://vtools.ieee.org", // Configurable IEEE external platform
+  registrationUrl: "https://vtools.ieee.org",
   contactEmail: "wie@ieeemalabar.org",
   contactPhone: "+91 98765 43210",
   stats: [
     { value: "5+", label: "Past Editions" },
-    { value: "1000+", label: "Past Attendees" },
+    { value: "500+", label: "Past Attendees" },
     { value: "20+", label: "Eminent Speakers" },
-    { value: "100%", label: "Hands-on & Interactive" },
   ]
 };
 
@@ -93,13 +90,8 @@ export const HIGHLIGHTS = [
   },
   {
     icon: "Award",
-    title: "Official IEEE Certificates",
-    description: "Receive verifiable IEEE WIE AG Malabar Subsection participation certificates."
-  },
-  {
-    icon: "Gift",
-    title: "Goodies & Delegate Kits",
-    description: "Exclusive BGB '26 merchandise, event notepad, badge, and curated goodies."
+    title: "Certificate & Goodies Kit",
+    description: "Receive an official Certificate of participation along with exclusive delegate kits, merchandise, and curated event goodies."
   },
   {
     icon: "Utensils",
@@ -115,7 +107,7 @@ export const SPEAKERS: Speaker[] = [
     role: "Senior Manager",
     organization: "Air India Digital & Technology, Kochi",
     sessionTitle: "Breaking Glass Barriers in Aviation Tech & Digital Leadership",
-    sessionCategory: "Talk Session 1 / Chief Guest",
+    sessionCategory: "Talk Session / Chief Guest",
     bio: "Senior technology leader heading digital transformation initiatives at Air India. With extensive experience in enterprise engineering, Smitha brings invaluable wisdom on career acceleration and leadership resilience.",
     image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=800",
     isKeynote: true
@@ -141,72 +133,38 @@ export const SPEAKERS: Speaker[] = [
     bio: "An immersive 2-hour design thinking and eco-innovation workshop empowering participants to transform raw materials into tangible functional prototypes.",
     image: "https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&q=80&w=800",
     isKeynote: false
-  },
-  {
-    id: "speaker-tba-1",
-    name: "To Be Announced",
-    role: "Eminent Industry Specialist",
-    organization: "Top Tech Firm",
-    sessionTitle: "Emerging Trends in AI & Engineering Leadership",
-    sessionCategory: "Upcoming Expert Session",
-    bio: "A stellar speaker profile will be revealed shortly. Stay tuned for updates on our official social media channels!",
-    image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=800",
-    isKeynote: false
   }
 ];
 
 export const AGENDA: AgendaItem[] = [
   {
     time: "09:00 AM – 09:30 AM",
-    title: "Registration & Welcome Check-in",
-    description: "Delegate badge collection, welcome kit distribution, and morning networking.",
-    category: "break",
-    location: "Main Foyer"
+    title: "Registration & Welcome Check-in"
   },
   {
     time: "09:30 AM – 10:00 AM",
-    title: "Inaugural Ceremony",
-    description: "Welcome address by IEEE SB GEC Palakkad & IEEE WIE AG Malabar Subsection leadership.",
-    category: "inauguration",
-    location: "Main Auditorium"
+    title: "Inaugural Ceremony"
   },
   {
     time: "10:30 AM – 11:30 AM",
     title: "Talk Session 1: Chief Guest Address",
-    speaker: "Smitha G (Air India Digital & Tech)",
-    description: "Keynote presentation on navigating technology careers, overcoming barriers, and building leadership identity.",
-    category: "talk",
-    location: "Main Auditorium"
+    speaker: "Smitha G (Air India Digital & Tech)"
   },
   {
     time: "11:30 AM – 01:30 PM",
-    title: "Mental Wellness & Open Mic Session",
-    speaker: "Amae Foundation",
-    description: "Interactive session focusing on stress management, self-advocacy, and an open mic platform discussing Gender in STEM.",
-    category: "wellness",
-    location: "Main Auditorium"
+    title: "Mental Wellness & Open Mic Session"
   },
   {
     time: "01:30 PM – 02:30 PM",
-    title: "Networking Lunch & Refreshments",
-    description: "Gourmet lunch served for all delegates alongside peer-to-peer networking opportunities.",
-    category: "break",
-    location: "Dining Hall"
+    title: "Networking Lunch"
   },
   {
     time: "02:30 PM – 04:30 PM",
-    title: "Hands-on Workshop: Make Out of Waste",
-    speaker: "Workshop Facilitators",
-    description: "Practical team innovation workshop. Build, create, and take home your sustainable design prototypes.",
-    category: "workshop",
-    location: "Innovation Hub / Workshop Hall"
+    title: "Hands-on Workshop: Make Out of Waste"
   },
   {
     time: "04:40 PM – 05:00 PM",
-    title: "Valedictory Ceremony & Certificate Distribution",
-    description: "Closing remarks, delegate feedback, certificate distribution, and group photograph.",
-    category: "ceremony",
-    location: "Main Auditorium"
+    title: "Valedictory Ceremony"
   }
 ];
 
@@ -216,17 +174,9 @@ export const TICKETS: TicketPlan[] = [
     name: "IEEE Member Pass",
     price: "₹150",
     numericPrice: 150,
-    badge: "Recommended for IEEE Members",
+    badge: "IEEE Members",
     highlighted: true,
-    features: [
-      "Access to all Keynote & Expert Talks",
-      "Entry to Hands-on Workshop",
-      "Mental Wellness & Open Mic Access",
-      "Delegate Kit & BGB '26 Goodies",
-      "Complimentary Lunch & Refreshments",
-      "Official IEEE Participation Certificate",
-      "1-on-1 Networking Opportunities"
-    ],
+    features: [],
     ctaText: "Register as IEEE Member",
     registrationUrl: EVENT_DETAILS.registrationUrl
   },
@@ -235,17 +185,9 @@ export const TICKETS: TicketPlan[] = [
     name: "Non-IEEE Pass",
     price: "₹200",
     numericPrice: 200,
-    badge: "Open to All Engineering Students & Professionals",
+    badge: "Open to All",
     highlighted: false,
-    features: [
-      "Access to all Keynote & Expert Talks",
-      "Entry to Hands-on Workshop",
-      "Mental Wellness & Open Mic Access",
-      "Delegate Kit & BGB '26 Goodies",
-      "Complimentary Lunch & Refreshments",
-      "Official IEEE Participation Certificate",
-      "1-on-1 Networking Opportunities"
-    ],
+    features: [],
     ctaText: "Register as Non-IEEE",
     registrationUrl: EVENT_DETAILS.registrationUrl
   }
@@ -315,53 +257,41 @@ export const GALLERY_EDITIONS: GalleryEdition[] = [
 export const ORGANIZERS = [
   {
     id: "wie-malabar",
-    name: "IEEE WIE AG Malabar Subsection",
-    type: "Flagship Event Organizer",
+    name: "IEEE Malabar Subsection",
     badge: "Organizing Committee",
-    description: "IEEE Women in Engineering (WIE) Affinity Group Malabar Subsection is a vibrant global network dedicated to promoting women engineers and scientists, and inspiring girls around the world to follow their academic interests in STEM.",
+    description: "IEEE Malabar Subsection, the first subsection under Kerala Section has been formed for better networking between professional members and student members of IEEE in the northern districts of Kerala. viz. Palakkad, Malappuram, Kozhikode, Wayanad, Kannur and Kasargod. The aim of MSS is to conduct various student and professional activities like invited talks, student internships, workshops and the Flagship conferences.",
     image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=800",
-    website: "https://wie.ieee.org"
+    website: "https://site.ieee.org/malabar"
   },
   {
     id: "sb-gec-pkd",
     name: "IEEE SB GEC Palakkad",
-    type: "Host Student Branch",
     badge: "Host Venue",
-    description: "IEEE Student Branch Government Engineering College Palakkad is an award-winning student branch committed to nurturing technical excellence, student leadership, social innovation, and professional development.",
+    description: "The IEEE Students branch of Government Engineering College Palakkad, work for providing an ideal platform for young minds to nourish their technical skills as an engineer by providing a technical home. The SB comprises actively working with an IAS, ComSoc, and Computer Society and also the WiE affinity group in association for achieving the objectives.",
     image: "https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&q=80&w=800",
-    website: "https://gecskp.ac.in"
+    website: "https://ieee-sb.vercel.app"
   }
 ];
 
 export const FAQS: FAQItem[] = [
   {
-    question: "Who can register and participate in BGB '26?",
-    answer: "Beyond Glass Barriers '26 is open to everyone! Both IEEE members and non-IEEE members—including engineering students, polytechnic students, arts & science students, postgraduates, and working tech professionals—are warmly welcome to attend.",
+    question: "Whether only girls can participate in this event?",
+    answer: "No, both girls and boys can register and participate in the event.",
     category: "general"
   },
   {
-    question: "What is included in the registration fee?",
-    answer: "Your registration pass includes entry to all talk sessions, hands-on workshop, mental wellness & open mic session, official IEEE participation certificate, delegate kit & exclusive BGB '26 goodies, plus lunch and evening refreshments.",
+    question: "Will food and accommodation be provided for the participants?",
+    answer: "Food will be provided, but there will be no provision for accommodation.",
     category: "tickets"
   },
   {
-    question: "Do I need prior experience for the hands-on workshop?",
-    answer: "No prior technical prerequisite is required! The 'Make Out of Waste and Take Home Your Ideas' workshop is designed to be interactive, creative, and collaborative for participants of all skill levels.",
-    category: "agenda"
+    question: "Only students can participate in BGB'26?",
+    answer: "No, both students and professionals can be a part of the event by registering.",
+    category: "general"
   },
   {
-    question: "Where is the venue located and how do I reach there?",
-    answer: "The event is hosted at Government Engineering College (GEC) Palakkad, located at Sreekrishnapuram, Mannampatta, Kerala. It is well-connected by local bus routes from Palakkad Town, Ottapalam, and Cherpulassery.",
+    question: "Are there any transportation facilities provided for the participants for reaching out to the college?",
+    answer: "Traveling facilities will be arranged from Sreekrishnapuram to the college.",
     category: "venue"
-  },
-  {
-    question: "Is IEEE membership mandatory to register at the ₹150 price?",
-    answer: "Yes, the ₹150 discounted price is strictly for active IEEE members. Non-IEEE members can register under the standard ₹200 pass. Please ensure you enter your valid IEEE Member Number during registration.",
-    category: "tickets"
-  },
-  {
-    question: "Will certificates be provided to all attendees?",
-    answer: "Yes, official physical/digital IEEE participation certificates issued by IEEE WIE AG Malabar Subsection and IEEE SB GEC Palakkad will be awarded to all participants upon completion of the event.",
-    category: "general"
   }
 ];

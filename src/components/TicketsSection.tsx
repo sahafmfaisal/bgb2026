@@ -1,5 +1,5 @@
 import React from 'react';
-import { Ticket, CheckCircle2, ArrowRight, Sparkles, ShieldAlert } from 'lucide-react';
+import { ArrowRight, ShieldAlert } from 'lucide-react';
 import { TICKETS } from '../data/eventData';
 
 interface TicketsSectionProps {
@@ -8,95 +8,85 @@ interface TicketsSectionProps {
 
 export const TicketsSection: React.FC<TicketsSectionProps> = ({ onRegisterClick }) => {
   return (
-    <section id="tickets" className="py-20 md:py-28 relative bg-[#080614] border-t border-slate-800/60">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+    <section id="tickets" className="py-20 md:py-28 bg-slate-100/60 dark:bg-[#080614] border-t border-slate-200 dark:border-white/[0.05] transition-colors duration-300">
+      <div className="max-w-5xl mx-auto px-5 sm:px-8 lg:px-10">
+
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/10 border border-rose-500/20 text-rose-300 text-xs font-semibold tracking-wide uppercase mb-3">
-            <Ticket className="w-3.5 h-3.5" />
-            Transparent Pricing
-          </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-heading font-extrabold text-white tracking-tight">
-            Reserve Your <span className="text-gradient-primary">BGB '26 Pass</span>
+        <div className="mb-12 sm:mb-16 text-center">
+          <p className="text-[11px] font-bold tracking-[0.2em] uppercase text-rose-600 dark:text-rose-400 mb-3">
+            Registration Pricing
+          </p>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-extrabold text-slate-900 dark:text-white tracking-tight">
+            Reserve Your Pass
           </h2>
-          <p className="mt-4 text-slate-400 text-base sm:text-lg">
-            Choose your category. Seats are limited to ensure an interactive hands-on workshop environment.
+          <p className="mt-3 text-slate-600 dark:text-slate-400 text-sm sm:text-base max-w-sm mx-auto">
+            Choose your delegate category below to secure your seat.
           </p>
         </div>
 
-        {/* Pricing Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+        {/* Pricing Cards: Rates Only */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl mx-auto">
           {TICKETS.map((ticket) => (
             <div
               key={ticket.id}
               className={`relative rounded-3xl p-8 flex flex-col justify-between transition-all duration-300 ${
                 ticket.highlighted
-                  ? 'bg-gradient-to-b from-purple-950/40 via-rose-950/30 to-[#0B091A] border-2 border-rose-500/50 shadow-2xl shadow-rose-600/20 scale-102'
-                  : 'glass-card border border-slate-800 hover:border-slate-700'
+                  ? 'bg-white dark:bg-gradient-to-b dark:from-rose-950/30 dark:to-[#080614] border-2 border-rose-500/50 shadow-lg dark:shadow-2xl dark:shadow-rose-600/10'
+                  : 'bg-white dark:bg-white/[0.02] border border-slate-200 dark:border-white/[0.07] shadow-sm dark:shadow-none'
               }`}
             >
-              {/* Badge for highlighted option */}
               {ticket.badge && (
-                <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-to-r from-rose-600 to-purple-600 text-white text-[11px] font-bold uppercase tracking-wider shadow-md flex items-center gap-1.5 whitespace-nowrap">
-                  <Sparkles className="w-3.5 h-3.5" />
+                <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-to-r from-rose-600 to-violet-600 text-white text-[10px] font-bold uppercase tracking-wider whitespace-nowrap shadow-sm">
                   {ticket.badge}
                 </div>
               )}
 
-              <div>
-                <h3 className="text-2xl font-bold font-heading text-white mb-2">{ticket.name}</h3>
-                
-                {/* Price Display */}
-                <div className="flex items-baseline gap-2 my-4">
-                  <span className="text-4xl sm:text-5xl font-extrabold font-heading text-gradient-primary">
-                    {ticket.price}
-                  </span>
-                  <span className="text-xs text-slate-400 font-medium">/ Delegate Pass</span>
-                </div>
-
-                <p className="text-xs text-slate-400 mb-6">
-                  Inclusive of all sessions, workshop materials, certificate, goodies, and lunch.
+              <div className="text-center pt-2">
+                <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2">
+                  {ticket.name}
+                </h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mb-6">
+                  {ticket.id === 'ieee-member'
+                    ? 'Valid for all active IEEE student & professional members'
+                    : 'Open to all students, academicians & professionals'}
                 </p>
 
-                {/* Features Checklist */}
-                <div className="space-y-3 pt-4 border-t border-slate-800/80 mb-8">
-                  {ticket.features.map((feat, idx) => (
-                    <div key={idx} className="flex items-start gap-2.5 text-xs text-slate-300">
-                      <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                      <span>{feat}</span>
-                    </div>
-                  ))}
+                {/* Price Display */}
+                <div className="my-6 py-4 rounded-2xl bg-slate-50 dark:bg-white/[0.03] border border-slate-100 dark:border-white/[0.05]">
+                  <div className="text-5xl sm:text-6xl font-extrabold font-heading text-rose-600 dark:text-rose-400">
+                    {ticket.price}
+                  </div>
+                  <div className="text-xs text-slate-500 dark:text-slate-400 font-medium mt-1">
+                    per delegate
+                  </div>
                 </div>
               </div>
 
               {/* Registration CTA */}
-              <div>
+              <div className="mt-4">
                 <a
                   href={ticket.registrationUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={onRegisterClick}
-                  className={`w-full py-4 rounded-xl text-sm font-bold transition-all duration-300 flex items-center justify-center gap-2 group shadow-lg ${
+                  className={`group flex items-center justify-center gap-2 w-full py-3.5 rounded-xl text-sm font-bold transition-all duration-200 ${
                     ticket.highlighted
-                      ? 'bg-gradient-to-r from-rose-600 to-purple-600 hover:from-rose-500 hover:to-purple-500 text-white shadow-rose-600/30'
-                      : 'bg-slate-900 hover:bg-slate-800 text-white border border-slate-700'
+                      ? 'bg-rose-600 hover:bg-rose-500 text-white shadow-md shadow-rose-600/20'
+                      : 'bg-slate-900 dark:bg-white/[0.06] hover:bg-slate-800 dark:hover:bg-white/[0.1] text-white border border-transparent dark:border-white/[0.1]'
                   }`}
                 >
                   <span>{ticket.ctaText}</span>
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
                 </a>
               </div>
             </div>
           ))}
         </div>
 
-        {/* IEEE Membership Verification Note */}
-        <div className="mt-12 p-4 rounded-xl bg-slate-900/80 border border-slate-800 max-w-2xl mx-auto flex items-center gap-3 text-xs text-slate-400">
-          <ShieldAlert className="w-5 h-5 text-purple-400 shrink-0" />
-          <span>
-            Note: IEEE Members must provide a valid IEEE Member ID during registration on the IEEE portal to claim the ₹150 member rate.
-          </span>
+        {/* IEEE ID Notice */}
+        <div className="mt-8 max-w-xl mx-auto flex items-start gap-3 text-xs text-slate-500 dark:text-slate-400 p-4 rounded-xl border border-slate-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.01]">
+          <ShieldAlert className="w-4 h-4 text-violet-500 shrink-0 mt-0.5" />
+          <span>IEEE Members must provide a valid IEEE Member ID during registration to claim the ₹150 rate.</span>
         </div>
 
       </div>

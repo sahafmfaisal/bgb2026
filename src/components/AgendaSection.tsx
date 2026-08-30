@@ -1,114 +1,71 @@
-import React, { useState } from 'react';
-import { Clock, MapPin, Sparkles } from 'lucide-react';
-import { AGENDA, AgendaItem } from '../data/eventData';
+import React from 'react';
+import { AGENDA } from '../data/eventData';
 
 export const AgendaSection: React.FC = () => {
-  const [activeCategory, setActiveCategory] = useState<string>('all');
-
-  const categories = [
-    { key: 'all', label: 'All Schedule' },
-    { key: 'talk', label: 'Talk Sessions' },
-    { key: 'wellness', label: 'Mental Wellness' },
-    { key: 'workshop', label: 'Hands-on Workshop' },
-    { key: 'ceremony', label: 'Ceremonies' },
-  ];
-
-  const filteredAgenda = activeCategory === 'all'
-    ? AGENDA
-    : AGENDA.filter(item => item.category === activeCategory || (activeCategory === 'ceremony' && item.category === 'inauguration'));
-
-  const getCategoryBadge = (category: AgendaItem['category']) => {
-    switch (category) {
-      case 'talk':
-        return <span className="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-rose-500/10 text-rose-300 border border-rose-500/20">Talk Session</span>;
-      case 'wellness':
-        return <span className="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-pink-500/10 text-pink-300 border border-pink-500/20">Mental Wellness</span>;
-      case 'workshop':
-        return <span className="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-purple-500/10 text-purple-300 border border-purple-500/20">Hands-on Workshop</span>;
-      case 'inauguration':
-      case 'ceremony':
-        return <span className="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-amber-500/10 text-amber-300 border border-amber-500/20">Ceremony</span>;
-      default:
-        return <span className="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-slate-800 text-slate-400">General</span>;
-    }
-  };
-
   return (
-    <section id="agenda" className="py-20 md:py-28 relative bg-[#0B091A]">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+    <section
+      id="agenda"
+      className="py-20 md:py-28 bg-slate-50 dark:bg-[#0B091A] transition-colors duration-300"
+    >
+      <div className="max-w-4xl mx-auto px-5 sm:px-8 lg:px-10">
+
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/10 border border-rose-500/20 text-rose-300 text-xs font-semibold tracking-wide uppercase mb-3">
-            <Clock className="w-3.5 h-3.5" />
-            20 September 2026 Schedule
-          </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-heading font-extrabold text-white tracking-tight">
-            Event <span className="text-gradient-primary">Agenda & Timeline</span>
+        <div className="mb-12 sm:mb-16">
+          <p className="text-[11px] font-bold tracking-[0.2em] uppercase text-rose-600 dark:text-rose-400 mb-3">
+            20 September 2026
+          </p>
+
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-extrabold text-slate-900 dark:text-white tracking-tight">
+            Event Schedule & Agenda
           </h2>
-          <p className="mt-4 text-slate-400 text-base sm:text-lg">
-            From morning inauguration to afternoon hands-on innovation and valedictory, plan your day at BGB '26.
+
+          <p className="mt-3 text-slate-600 dark:text-slate-400 text-sm sm:text-base">
+            From morning check-in to afternoon hands-on workshops and valedictory ceremonies.
           </p>
         </div>
 
-        {/* Filter Tabs */}
-        <div className="flex flex-wrap items-center justify-center gap-2 mb-12">
-          {categories.map((cat) => (
-            <button
-              key={cat.key}
-              onClick={() => setActiveCategory(cat.key)}
-              className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all duration-300 ${
-                activeCategory === cat.key
-                  ? 'bg-rose-600 text-white shadow-lg shadow-rose-600/30 scale-105'
-                  : 'bg-slate-900/80 text-slate-400 hover:text-white hover:bg-slate-800 border border-slate-800'
-              }`}
-            >
-              {cat.label}
-            </button>
-          ))}
-        </div>
+        {/* Timeline */}
+        <div className="relative">
 
-        {/* Schedule Timeline Grid */}
-        <div className="relative border-l-2 border-slate-800 ml-4 sm:ml-32 space-y-8">
-          {filteredAgenda.map((item, index) => (
-            <div key={index} className="relative group">
-              {/* Timeline Node Icon */}
-              <div className="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-slate-950 border-2 border-rose-500 group-hover:scale-125 group-hover:bg-rose-500 transition-all duration-300" />
+          {/* Vertical track line */}
+          <div className="absolute left-[7.5rem] top-2 bottom-2 w-px bg-slate-200 dark:bg-white/[0.08] hidden sm:block" />
 
-              {/* Time Label for larger screens */}
-              <div className="sm:absolute sm:-left-36 sm:top-1 text-xs font-bold text-rose-400 tracking-wider font-mono sm:w-28 sm:text-right mb-2 sm:mb-0">
-                {item.time}
-              </div>
+          <div className="space-y-5">
+            {AGENDA.map((item, index) => (
+              <div
+                key={index}
+                className="flex flex-col sm:flex-row gap-3 sm:gap-8 group"
+              >
 
-              {/* Session Card */}
-              <div className="ml-6 sm:ml-8 p-5 sm:p-6 rounded-2xl glass-card glass-card-hover border border-slate-800/80 group-hover:border-rose-500/30 transition-all">
-                <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                  {getCategoryBadge(item.category)}
-                  {item.location && (
-                    <span className="flex items-center gap-1 text-[11px] font-medium text-slate-400">
-                      <MapPin className="w-3 h-3 text-purple-400" />
-                      {item.location}
-                    </span>
-                  )}
+                {/* Time */}
+                <div className="sm:w-28 shrink-0 flex sm:flex-col sm:items-end sm:pt-4">
+                  <span className="text-xs sm:text-sm font-bold text-rose-600 dark:text-slate-400 font-mono tabular-nums">
+                    {item.time}
+                  </span>
                 </div>
 
-                <h3 className="text-lg sm:text-xl font-bold font-heading text-white group-hover:text-rose-300 transition-colors">
-                  {item.title}
-                </h3>
+                {/* Node */}
+                <div className="hidden sm:flex flex-col items-center pt-4 shrink-0">
+                  <div className="w-3 h-3 rounded-full bg-white dark:bg-[#0B091A] border-2 border-rose-500 group-hover:scale-125 group-hover:bg-rose-500 transition-all duration-300" />
+                </div>
 
-                {item.speaker && (
-                  <p className="text-xs font-semibold text-rose-400 mt-1 flex items-center gap-1">
-                    <Sparkles className="w-3.5 h-3.5" />
-                    Speaker: {item.speaker}
-                  </p>
-                )}
+                {/* Content */}
+                <div className="flex-1 p-5 rounded-2xl bg-white dark:bg-white/[0.02] hover:bg-slate-50 dark:hover:bg-white/[0.04] border border-slate-200 dark:border-white/[0.07] hover:border-slate-300 dark:hover:border-white/[0.14] transition-all duration-300 shadow-sm dark:shadow-none">
 
-                <p className="mt-2 text-xs sm:text-sm text-slate-400 leading-relaxed">
-                  {item.description}
-                </p>
+                  <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white group-hover:text-rose-600 dark:group-hover:text-rose-300 transition-colors leading-snug">
+                    {item.title}
+                  </h3>
+
+                  {item.speaker && (
+                    <p className="text-xs font-semibold text-rose-600 dark:text-rose-400 mt-1">
+                      {item.speaker}
+                    </p>
+                  )}
+
+                </div>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
 
       </div>

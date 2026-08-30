@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Camera, X, Image as ImageIcon } from 'lucide-react';
+import { X } from 'lucide-react';
 import { GALLERY_EDITIONS } from '../data/eventData';
 
 export const GallerySection: React.FC = () => {
@@ -13,82 +13,77 @@ export const GallerySection: React.FC = () => {
     : GALLERY_EDITIONS.filter(ed => ed.year === selectedYear);
 
   return (
-    <section id="gallery" className="py-20 md:py-28 relative bg-[#0B091A]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/10 border border-purple-500/20 text-purple-300 text-xs font-semibold tracking-wide uppercase mb-3">
-            <Camera className="w-3.5 h-3.5" />
-            Legacy & Milestones
-          </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-heading font-extrabold text-white tracking-tight">
-            Previous <span className="text-gradient-primary">Editions Gallery</span>
-          </h2>
-          <p className="mt-4 text-slate-400 text-base sm:text-lg">
-            Explore moments from BGB editions in 2020, 2022, 2023, 2024, and 2025 celebrating our growing community impact.
-          </p>
-        </div>
+    <section id="gallery" className="py-20 md:py-28 bg-slate-50 dark:bg-[#0B091A] border-t border-slate-200 dark:border-white/[0.05] transition-colors duration-300">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
 
-        {/* Edition Year Filter */}
-        <div className="flex flex-wrap items-center justify-center gap-2 mb-12">
-          {years.map((yr) => (
-            <button
-              key={yr}
-              onClick={() => setSelectedYear(yr)}
-              className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all duration-300 ${
-                selectedYear === yr
-                  ? 'bg-purple-600 text-white shadow-lg shadow-purple-600/30 scale-105'
-                  : 'bg-slate-900/80 text-slate-400 hover:text-white hover:bg-slate-800 border border-slate-800'
-              }`}
-            >
-              {yr === 'all' ? 'All Editions (2020–2025)' : `BGB ${yr}`}
-            </button>
-          ))}
+        {/* Header */}
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12 sm:mb-14">
+          <div>
+            <p className="text-[11px] font-bold tracking-[0.2em] uppercase text-violet-600 dark:text-violet-400 mb-3">
+              Legacy & Milestones
+            </p>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-extrabold text-slate-900 dark:text-white tracking-tight">
+              Previous Editions
+            </h2>
+          </div>
+          {/* Year Filter Buttons */}
+          <div className="flex flex-wrap gap-1.5">
+            {years.map((yr) => (
+              <button
+                key={yr}
+                onClick={() => setSelectedYear(yr)}
+                className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all duration-200 ${
+                  selectedYear === yr
+                    ? 'bg-violet-600 text-white shadow-sm'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 bg-white dark:bg-white/[0.03] border border-slate-200 dark:border-white/[0.07]'
+                }`}
+              >
+                {yr === 'all' ? 'All' : yr}
+              </button>
+            ))}
+          </div>
         </div>
 
         {/* Editions Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredEditions.map((edition) => (
             <div
               key={edition.year}
-              className="rounded-2xl glass-card glass-card-hover border border-slate-800 overflow-hidden group flex flex-col justify-between"
+              className="group rounded-2xl overflow-hidden bg-white dark:bg-white/[0.02] border border-slate-200 dark:border-white/[0.07] hover:border-slate-300 dark:hover:border-white/[0.14] transition-all duration-300 shadow-sm dark:shadow-none flex flex-col justify-between"
             >
+              {/* Cover Image */}
               <div
-                className="relative h-60 overflow-hidden cursor-pointer"
+                className="relative h-52 overflow-hidden cursor-pointer bg-slate-900"
                 onClick={() => setLightboxImage({ src: edition.coverImage, caption: edition.title })}
               >
                 <img
                   src={edition.coverImage}
                   alt={edition.title}
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0B091A] via-transparent to-transparent opacity-80" />
-                
-                <div className="absolute top-3 left-3 px-3 py-1 rounded-full bg-slate-950/80 backdrop-blur-md border border-slate-800 text-xs font-bold text-rose-300">
-                  Edition {edition.year}
-                </div>
-
-                <div className="absolute bottom-3 right-3 p-2 rounded-lg bg-slate-950/80 backdrop-blur-md text-white opacity-0 group-hover:opacity-100 transition-opacity">
-                  <ImageIcon className="w-4 h-4 text-rose-400" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+                <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-md text-[10px] font-bold text-violet-300 border border-violet-500/20">
+                  BGB {edition.year}
                 </div>
               </div>
 
-              <div className="p-6">
-                <h3 className="text-xl font-bold font-heading text-white mb-2 group-hover:text-rose-300 transition-colors">
-                  {edition.title}
-                </h3>
-                <p className="text-xs text-slate-400 leading-relaxed mb-4">
-                  {edition.description}
-                </p>
+              <div className="p-5 flex-1 flex flex-col justify-between">
+                <div>
+                  <h3 className="text-base font-bold text-slate-900 dark:text-white mb-1.5 group-hover:text-violet-600 dark:group-hover:text-violet-300 transition-colors">
+                    {edition.title}
+                  </h3>
+                  <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
+                    {edition.description}
+                  </p>
+                </div>
 
-                {/* Sub-gallery thumbnail previews */}
-                <div className="grid grid-cols-4 gap-1.5 pt-3 border-t border-slate-800/80">
+                {/* Sub-gallery thumbnails */}
+                <div className="grid grid-cols-4 gap-1.5 pt-3 border-t border-slate-100 dark:border-white/[0.05]">
                   {edition.images.slice(0, 4).map((img, idx) => (
                     <div
                       key={idx}
-                      onClick={() => setLightboxImage({ src: img, caption: `${edition.title} — Photo ${idx + 1}` })}
-                      className="h-12 rounded-lg overflow-hidden cursor-pointer hover:opacity-80 transition-opacity border border-slate-800"
+                      onClick={() => setLightboxImage({ src: img, caption: `${edition.title} — ${idx + 1}` })}
+                      className="h-10 rounded-lg overflow-hidden cursor-pointer hover:opacity-80 transition-opacity border border-slate-200 dark:border-white/[0.07]"
                     >
                       <img src={img} alt="" className="w-full h-full object-cover" />
                     </div>
@@ -103,23 +98,24 @@ export const GallerySection: React.FC = () => {
 
       {/* Lightbox Modal */}
       {lightboxImage && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/90 backdrop-blur-xl animate-in fade-in">
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-6 bg-black/80 backdrop-blur-xl"
+          onClick={() => setLightboxImage(null)}
+        >
           <button
             onClick={() => setLightboxImage(null)}
-            className="absolute top-6 right-6 p-3 rounded-full bg-slate-900/80 text-white hover:bg-slate-800 transition-colors z-50 border border-slate-700"
+            className="absolute top-5 right-5 w-10 h-10 flex items-center justify-center rounded-full bg-white/[0.1] hover:bg-white/[0.2] text-white transition-colors"
+            aria-label="Close lightbox"
           >
-            <X className="w-6 h-6" />
+            <X className="w-5 h-5" />
           </button>
-
-          <div className="max-w-5xl w-full flex flex-col items-center">
+          <div className="max-w-4xl w-full text-center" onClick={(e) => e.stopPropagation()}>
             <img
               src={lightboxImage.src}
               alt={lightboxImage.caption}
-              className="max-h-[75vh] w-auto object-contain rounded-2xl border border-slate-800 shadow-2xl"
+              className="max-h-[75vh] mx-auto object-contain rounded-2xl border border-white/[0.1] shadow-2xl"
             />
-            <p className="mt-4 text-sm font-semibold text-rose-200 bg-slate-900/80 px-4 py-2 rounded-xl border border-slate-800">
-              {lightboxImage.caption}
-            </p>
+            <p className="mt-4 text-sm font-semibold text-slate-200">{lightboxImage.caption}</p>
           </div>
         </div>
       )}
